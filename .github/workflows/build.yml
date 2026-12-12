@@ -1,4 +1,4 @@
-name: Compiler DiamondClaim 3.1
+name: Compiler DiamondClaim 3.2
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
         run: |
           mkdir -p src/main/java
           mkdir -p src/main/resources/META-INF
-          cp DiamondClaim.java src/main/java/
+          cp *.java src/main/java/
           cp mods.toml src/main/resources/META-INF/
           cp pack.mcmeta src/main/resources/
 
@@ -31,7 +31,7 @@ jobs:
         with:
           gradle-version: '8.1.1'
 
-      - name: Compiler le mod
+      - name: Compiler DiamondClaim
         run: gradle clean build --no-daemon
 
       - name: Verifier le JAR
@@ -45,6 +45,6 @@ jobs:
       - name: Recuperer le mod
         uses: actions/upload-artifact@v4
         with:
-          name: DiamondClaim-3.1.0
+          name: DiamondClaim-3.2.0
           path: build/libs/*.jar
           if-no-files-found: error
